@@ -4,7 +4,7 @@ This is the function tool set for the Oracle public cloud. This tool will allow 
 command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
   * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
-  *     Version 0.0.3
+  *     Version 0.0.5
 
 # **Available Commands:**
 
@@ -19,3 +19,4 @@ command line functions provisioning and maintaining cloud elements in the Oracle
 * knife opc objectstorage delete -u _username_ -i _identity_domain_ -p _password_ -C _containername_
 * knife opc objectstorage list -u _username_ -i _identity_domain_ -p _password_
    * for contents of the container: -C _containername_
+* knife opc compute instance list -u _username_ -i _identity_domain_ -p _password_ 
