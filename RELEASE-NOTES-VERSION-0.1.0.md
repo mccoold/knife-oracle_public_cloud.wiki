@@ -10,3 +10,11 @@ You can create, delete, start and stop.   The Chef client is installed on start 
   * knife[:opc_ssh_identity_file] = "<value>"
 
 Better Error checking though out the code
+
+* Notes
+Tested for this build: 
+* orchestration   _stop, start, create, delete, list, details_
+* jcs _create, list, delete_
+* dbcs _create, list, delete_
+* soa has an issue with the REST API on the Oracle side
+
