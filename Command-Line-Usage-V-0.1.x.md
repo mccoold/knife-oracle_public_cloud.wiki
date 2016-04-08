@@ -49,7 +49,12 @@ _Requires 0.1.1 or above_
               "run_list": [
                 "recipe[cron::default]",
                 "recipe[Hudson]"
-              ]
+              ],
+              "environment" : "demo",
+              "tags" : [
+                         "tag1",
+                         "tag2"
+                       ]
             }
           }
         },
