@@ -9,6 +9,16 @@ You can create, delete, start and stop.   The Chef client is installed on start 
   * knife[:opc_rest_endpoint] = '<value>'
   * knife[:opc_ssh_identity_file] = "<value>"
 
+
+**Node Attributes:**
+The plug-in now populates Node attributes:
+  * Cloud
+      * Provider
+      * Public IP
+      * Private IP
+      * Cloud Service
+
+
 Better Error checking though out the code
 
 * Notes
