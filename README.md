@@ -50,11 +50,14 @@ and bootstrap them into chef with a single command.  The plug-in also creates st
 * knife opc objectstorage list -u _username_ -i _identity_domain_ -p _password_
    * for contents of the container: --container _containername_
 * knife opc compute instance list -u _username_ -i _identity_domain_ -p _password_ 
-* knife opc sshkey list -u _username_ -i _identity_domain_ -p _password_ --container containername
+* knife opc compute imagelist show  -u _username_ -i _identity_domain_ -p _password_    **Verison 0.1.2 and above
+* knife opc compute instance snapshot show -u _username_ -i _identity_domain_ -p _password_ --container _containername_
+* knife opc compute instance snapshot delete -u _username_ -i _identity_domain_ -p _password_ --container _containername_
+* knife opc compute instance snapshot create -u _username_ -i _identity_domain_ -p _password_ --create_json _JSONFILE_
+* knife opc sshkey list -u _username_ -i _identity_domain_ -p _password_ --container _containername_
 * knife opc sshkey update -u _username_ -i _identity_domain_ -p _password_ 
     * for delete: --container _containername_
     * for create: --create_json _JSONFILE_
-* knife opc compute imagelist show  -u _username_ -i _identity_domain_ -p _password_    **Verison 0.1.2 and above
 * knife opc orchestration -A _start, stop, create, delete, list, details_  -u _username_ -i _identity_domain_ -p _password_ 
    * for start, stop, list, and delete:  --container _containername_
    * for create: -create_json _JSONFILE_
