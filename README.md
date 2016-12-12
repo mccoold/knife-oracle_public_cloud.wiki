@@ -11,7 +11,7 @@ and bootstrap them into chef with a single command.  The plug-in also creates st
 
 
 ### Version ###
-* 0.1.4
+* 0.1.6
 
 ### How do I install and configure? ###
 
@@ -38,48 +38,51 @@ and bootstrap them into chef with a single command.  The plug-in also creates st
 
 # Available Commands:
 
-* knife opc dbcs create: -u _username_ -i _identity_domain_ -p _password_ --create_json  _JSONFILE_  --identity-file _sshkeyfile_
+* knife opc dbcs create: -u _username_ -i _identity_domain_ -p _password_ --create_json _JSON_file_  --identity-file _sshkeyfile_
 * knife opc dbcs delete -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_
 * knife opc dbcs list -u _username_ -i _identity_domain_ -p _password_
-* knife opc jcs create -u _username_ -i _identity_domain_ -p _password_ --create_json  _JSONFILE_ --identity-file _sshkeyfile_
-* knife opc jcs delete -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_
+* knife opc jcs create -u _username_ -i _identity_domain_ -p _password_ --create_json _JSON_file_ --identity-file _sshkeyfile_ -N _chefnodename_
+* knife opc jcs delete -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -N _chefnodename_
 * knife opc jcs list -u _username_ -i _identity_domain_ -p _password_ 
-* knife opc network -u _username_ -i _identity_domain_ -p _password_   _see JSON Page for more details_
-* knife opc objectstorage create -u _username_ -i _identity_domain_ -p _password_ --container _containername_
-* knife opc objectstorage delete -u _username_ -i _identity_domain_ -p _password_ --container _containername_
+* knife opc network -u _username_ -i _identity_domain_ -p _password_  _see JSON Page for more details_
+* knife opc objectstorage create -u _username_ -i _identity_domain_ -p _password_ -C _containername_
+* knife opc objectstorage delete -u _username_ -i _identity_domain_ -p _password_ -C _containername_
 * knife opc objectstorage list -u _username_ -i _identity_domain_ -p _password_
    * for contents of the container: --container _containername_
-* knife opc compute instance list -u _username_ -i _identity_domain_ -p _password_ 
-* knife opc compute imagelist show  -u _username_ -i _identity_domain_ -p _password_    **Verison 0.1.2 and above
-* knife opc compute instance snapshot show -u _username_ -i _identity_domain_ -p _password_ --container _containername_
-* knife opc compute instance snapshot delete -u _username_ -i _identity_domain_ -p _password_ --container _containername_
-* knife opc compute instance snapshot create -u _username_ -i _identity_domain_ -p _password_ --create_json _JSONFILE_
-* knife opc sshkey list -u _username_ -i _identity_domain_ -p _password_ --container _containername_
-* knife opc sshkey update -u _username_ -i _identity_domain_ -p _password_ 
-    * for delete: --container _containername_
-    * for create: --create_json _JSONFILE_
-* knife opc orchestration -A _start, stop, create, delete, list, details_  -u _username_ -i _identity_domain_ -p _password_ 
-   * for start, stop, list, and delete:  --container _containername_
-   * for create: -create_json _JSONFILE_
+* knife opc compute instance list -u _username_ -i _identity_domain_ -p _password_ -R _RESTURL_
+* knife opc orchestration -A _start, stop, create, delete, list, details_  -u _username_ -i _identity_domain_ -p _password_ -R _RESTURL_
+   * for start, stop, delete:  -C _containername_
+   * for create: --create_json _json_ file
+* knife opc soa create -u _username_ -i _identity_domain_ -p _password_ --create_json _JSON_file_ --identity-file _sshkeyfile_ -N _chefnodename_
+* knife opc soa delete -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -N _chefnodename_
+* knife opc soa list -u _username_ -i _identity_domain_ -p _password_ 
 
 **Notes**
  * configuring Network can be done with orchestrations for accounts that have IaaS, for PaaS only accounts use the network command to define network rules.
+ * If using PaaS Services outside of the United States or OCM use --paas_rest_endpoint to specify the REST endpoint for your PaaS services.  (PaaS and Compute have different REST endpoints, thus the two different flags)
 
 # Knife.rb Settings:
  Some flags to can be skipped from the command line if pre configured in the knife.rb file
 The following parameters can be set in the knife.rb file
-  * knife[:opc_id_domain] = '<value>'
-  * knife[:opc_username] = '<value>'
-  * knife[:opc_rest_endpoint] = '<value>'
-  * knife[:opc_ssh_identity_file] = "<value>"
-  * knife[:purge] = true
+
+       knife[:opc_id_domain] = '<value>'
+       knife[:opc_username] = '<value>'
+       knife[:opc_rest_endpoint] = '<value>'
+       knife[:opc_ssh_identity_file] = "<value>"
+       knife[:paas_rest_endpoint] = '<value>'
+       knife[:tenancy] = '<value>'
+       knife[:key_file] = '<value>'
+       knife[:bmc_debug] = false
+       knife[:bmc_user]= '<value>'
+       knife[:bmc_region] = 'us-phoenix-1'
+       knife[:pass_phrase] = '<value>'
+       knife[:compartment] = '<value>'
+
 
 
 # Defining your Chef runlist via JSON
 
-For Compute Orchestrations Chef can be configured via the orchestration JSON.  In the JSON under the instances section of your 
-launchplan add Chef configuration:  runlists, environment, tags, and roles.  You can define more than one instance in your launchplan and define
- a unique run list, environment, and tags for each instance.  The bootstrap process will run serially.
+Under the instances section of your launchplan you can now add Chef configuration:  runlists and roles.  You can define more than one instance in your launchplan and define a unique run list, environment, and tags for each instance.
 _Requires 0.1.1 or above_
 
      "instances": [
@@ -92,7 +95,6 @@ _Requires 0.1.1 or above_
                 "recipe[Hudson]"
               ],
               "environment" : "demo",
-              "ssh_user" : <value>
               "tags" : [
                          "tag1",
                          "tag2"
@@ -100,7 +102,6 @@ _Requires 0.1.1 or above_
             }
           }
         },
-
 
 ## Orchestrations##
 
@@ -113,10 +114,12 @@ How to work with orchestrations with this plug-in
 
 ## Proxy Setup ##
 To enable proxy servers create a file in your home directory called opcclientcfg.conf In the file define two properties proxy_addr and proxy_port
-
-proxy_addr = 127.0.0.1
-
-proxy_port = 8888
+for details on the config file see the [configFile](https://github.com/mccoold/oracle_public_cloud_client/wiki/README)
+        
+        
+        proxy_addr = 127.0.0.1
+        proxy_port = 8888
+        
 ### Who do I talk to? ###
 
 * Repo Owner: Daryn McCool
