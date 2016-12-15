@@ -56,7 +56,11 @@ and bootstrap them into chef with a single command.  The plug-in also creates st
 * knife opc soa create -u _username_ -i _identity_domain_ -p _password_ --create_json _JSON_file_ --identity-file _sshkeyfile_ -N _chefnodename_
 * knife opc soa delete -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -N _chefnodename_
 * knife opc soa list -u _username_ -i _identity_domain_ -p _password_ 
-* knife opc ngen instance -A (create, delete) -Y YAML file
+* knife opc bmc instance create -Y YAML file
+* knife opc bmc instance list
+* knife opc bmc instance delete -I instance name -v vcn name
+* knife opc bmc stack create -Y YAML file
+* knfie opc bmc stack delete -Y YAML file
 
 **Notes**
  * configuring Network can be done with orchestrations for accounts that have IaaS, for PaaS only accounts use the network command to define network rules.
