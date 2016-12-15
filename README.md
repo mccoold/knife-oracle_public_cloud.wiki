@@ -30,10 +30,13 @@ and bootstrap them into chef with a single command.  The plug-in also creates st
 
      Ruby (1.8+), knife(chef 11.4+), OPC(0.4.0), oracle_public_cloud_client(0.5.0)
 
+*Note:  oracle_public_cloud_client  requires an Oracle Bare Metal Cloud SDK gem for Bare Metal to be installed manually.
+Click [here](https://github.com/mccoold/oracle_public_cloud_client/wiki/README) for details on the installation requirements and configurations
+
 
 ### Usage ###
 
- * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
+ * The gem handles both the IaaS(VM and Bare Metal) and PaaS(JaaS, DBaaS) functionality
   *     Version 0.1.0 and above
 
 # Available Commands:
